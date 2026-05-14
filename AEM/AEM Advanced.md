@@ -418,3 +418,50 @@ public class FootballPlayersServlet extends SlingAllMethodsServlet {
 	}
 }
 ```
+
+
+##### Experience Fragment
+
+An Experience Fragment is a reusable piece of content with layout in AEM, designed for consistent experiences across multiple pages and channels.  
+
+Unlike Content Fragments, Experience Fragments include presentation and are meant for visual reuse.
+
+##### Workflow
+
+AEM workflows automate content processes by defining models, steps, participants, and executions on a payload.
+
+* Workflow Model
+  Defines the structure and sequence of steps that a workflow follows in AEM.
+
+* Workflow Steps
+  Individual actions or processes executed in a workflow, such as approval, review, or system processing.
+
+* Participants
+  users or groups assigned to perform specific steps in a workflow, typically human approval or review tasks.
+
+* Payload
+  Content or resource on which the workflow operates, such as a page, asset, or content path.
+
+* Workflow Instance
+  Running execution of a workflow model for a specific payload.
+
+* Workflow Console
+  AEM interface used to monitor, manage, and troubleshoot workflow instances.
+
+
+###### Types of workflow launchers
+
+* Event based triggering 
+  Eg. Node creation, modification, deletion
+
+* Node types and path
+  Eg. Monitor specific node types and paths
+
+If a page is created in /content/practice then execute a workflow
+
+###### Event types:
+
+1. Node created
+2. Node modified
+3. Node removed
+4. Property changed
