@@ -465,3 +465,204 @@ If a page is created in /content/practice then execute a workflow
 2. Node modified
 3. Node removed
 4. Property changed
+
+###### Trigger a workflow programmatically
+```java
+WorkflowSession workflowSession = resourceResolver.adaptTo(WorkflowSession.class);
+WorkflowModel workflowModel = workflowSession.getModel("/runtime/model/path");
+WorkflowData workflowData = workflowSession.newWorkflowData("JCR_PATH",payload);
+workflowSession.startWorkflow(workflowModel,workflowData);
+```
+
+![[51.png]]
+
+###### Custom Workflow
+
+```java
+package com.adobe.aem.tutorial.core.workflow;
+
+import org.osgi.service.component.annotations.Component;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import com.adobe.granite.workflow.WorkflowException;
+import com.adobe.granite.workflow.WorkflowSession;
+import com.adobe.granite.workflow.exec.WorkItem;
+import com.adobe.granite.workflow.exec.WorkflowData;
+import com.adobe.granite.workflow.exec.WorkflowProcess;
+import com.adobe.granite.workflow.metadata.MetaDataMap;
+
+@Component(
+    service = WorkflowProcess.class,
+    property = {
+        "process.label=Review Process Email Notification"
+    }
+)
+
+public class ReviewProcessWorkflow implements WorkflowProcess {
+
+    private static final Logger LOG = LoggerFactory.getLogger(ReviewProcessWorkflow.class);
+    @Override
+    public void execute(WorkItem workItem, WorkflowSession workflowSession, MetaDataMap metaDataMap) throws WorkflowException {
+        LOG.info("Executing custom workflow process step");
+
+        // Get the workflow data (payload)
+
+        WorkflowData workflowData = workItem.getWorkflowData();
+        String payloadPath = workflowData.getPayload().toString();
+        LOG.info("Payload path: {}", payloadPath);
+
+    }
+
+}
+```
+
+email template created in /content/dam/practice/email-templates/pagepublishtemplate.txt
+```html
+<!DOCTYPE html>
+<html>
+<body>
+    <div>
+        <p>Page reviewed and published successfully. Please click on the button below to view the page.</p>
+        <a href="${pageLink}">View Page</a>
+    </div>
+</body>
+</html>
+```
+
+ReviewWorkflowProcess.java
+```java
+package com.adobe.aem.tutorial.core.workflow;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import javax.jcr.Node;
+
+import org.apache.commons.lang.text.StrLookup;
+import org.apache.commons.mail.HtmlEmail;
+import org.apache.sling.api.resource.Resource;
+import org.apache.sling.api.resource.ResourceResolver;
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import com.adobe.granite.workflow.WorkflowException;
+import com.adobe.granite.workflow.WorkflowSession;
+import com.adobe.granite.workflow.exec.WorkItem;
+import com.adobe.granite.workflow.exec.WorkflowData;
+import com.adobe.granite.workflow.exec.WorkflowProcess;
+import com.adobe.granite.workflow.metadata.MetaDataMap;
+import com.day.cq.commons.mail.MailTemplate;
+import com.day.cq.mailer.MessageGateway;
+import com.day.cq.mailer.MessageGatewayService;
+
+@Component(
+    service = WorkflowProcess.class, 
+    property = {
+        "process.label=Review Process Email Notification"
+    }
+)
+public class ReviewProcessWorkflow implements WorkflowProcess {
+
+    private static final Logger LOG = LoggerFactory.getLogger(ReviewProcessWorkflow.class);
+    
+    private static final String PUBLISH_EMAIL_TEMPLATE = "/content/dam/practice/email-templates/pagepublishedemailtemplate.txt";
+    private static final String EMAIL_SUBJECT = "Page Reviewed and Published"; 
+    private static final String EMAIL_RECIPIENT = "nimith.shetty@gmail.com"; 
+    private static final String DOMAIN = "http://localhost:4502";
+    
+    @Reference
+    MessageGatewayService messageGatewayService;
+    
+    @Override
+    public void execute(WorkItem workItem, WorkflowSession workflowSession, MetaDataMap metaDataMap) throws WorkflowException {
+        LOG.info("Executing custom workflow process step");
+
+        // Get the workflow data (payload)
+        WorkflowData workflowData = workItem.getWorkflowData();
+        String payloadPath = workflowData.getPayload().toString();
+        ResourceResolver resourceResolver = workflowSession.adaptTo(ResourceResolver.class);
+
+        LOG.info("Payload path: {}", payloadPath);
+        
+        try {
+        	if( payloadPath != null) {
+        		String pageLink = DOMAIN + payloadPath + ".html";
+        		Map<String,String> parameters = new HashMap<>();
+        		parameters.put("pageLink", pageLink);
+        		Resource templateResource = resourceResolver.getResource(PUBLISH_EMAIL_TEMPLATE + "/jcr:content");
+        		if(templateResource != null) {
+        			Node templateNode = templateResource.adaptTo(Node.class);
+        			if(templateNode != null) {
+        				MailTemplate mailTemplate = MailTemplate.create(PUBLISH_EMAIL_TEMPLATE, templateNode.getSession());
+        				HtmlEmail email = mailTemplate.getEmail(StrLookup.mapLookup(parameters), HtmlEmail.class);
+        				email.setSubject(EMAIL_SUBJECT);
+        				email.addTo(EMAIL_RECIPIENT.split(","));
+        				MessageGateway<HtmlEmail> messageGateway = messageGatewayService.getGateway(HtmlEmail.class);
+        				if(messageGateway != null) {
+        					messageGateway.send(email);
+        				}else {
+        					LOG.error("Error in sending email");
+        				}
+        			}
+        		}
+        	}
+        }
+        catch(Exception e) {
+        	e.printStackTrace();
+        }
+    }
+}
+```
+
+
+##### Dispatcher
+
+![[52.png]]
+
+###### Dispatcher Flow
+![[53.png]]
+
+###### Redirects and Rewrites
+Type of Redirects:
+* 301 Permanent Redirect
+* 302 Temporary Redirect
+
+L = last, PT = Pass through(rewrite), R = Redirect
+
+*  RewriteRule ^/simple-servlet$ /content/practice/us/en/hello-world.html [R=301,L]
+If the user hits /simple-servlet => it will redirect to  /content/practice/us/en/hello-world.html
+
+* RewriteRule ^/simple-servlet$ /content/practice/us/en/hello-world.html [PT,L]
+If the user hits /simple-servlet => url will stay  /simple-servlet but the page shown will be  /content/practice/us/en/hello-world.html
+
+* RewriteRule ^/(simpleservlet|simple-servlet)$ /content/practice/us/en/simple-servlet.html [PT,L]
+OR condition
+
+* RewriteRule ^/(.+)\.html /$1 [R=301,L]
+If the user hits /anythinghere.html => redirects to /anythinghere
+
+* RewriteCond %{REQUEST_URI} !^/content [NC]
+   RewriteRule ^/(.+)\.html$ /$1 [R=301,L]
+###### Dispatcher Filter
+
+Key function of filter:
+* Security
+* Caching
+* Forwarding
+Components of filter:
+* Rule type
+* Pattern
+* Additional parameters
+Rule Type:
+* Allow
+* Deny
+* Cache
+* Forward
+
+```
+/0063 { /type "allow" /selectors "aem-tutorial" /path "/content/*" /extension "txt" }
+```
+
+
