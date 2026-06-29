@@ -426,6 +426,8 @@ An Experience Fragment is a reusable piece of content with layout in AEM, design
 
 Unlike Content Fragments, Experience Fragments include presentation and are meant for visual reuse.
 
+![[54.png]]
+
 ##### Workflow
 
 AEM workflows automate content processes by defining models, steps, participants, and executions on a payload.
@@ -666,3 +668,13 @@ Rule Type:
 ```
 
 
+###### Dispatcher vhost
+A Virtual Host (vhost) in the AEM Dispatcher is a configuration that maps a specific domain name or URL to an AEM website. It tells the Dispatcher which website should handle an incoming request. This allows multiple websites or domains to be served by the same Dispatcher.
+
+A vhost is like a traffic controller. When a request comes for a domain (for example, [www.company1.com](http://www.company1.com/) or [www.company2.com](http://www.company2.com/)), the Dispatcher checks the vhost configuration and routes the request to the correct AEM website.
+
+Real-world example:
+[www.company1.com](http://www.company1.com/) → Company 1 AEM site
+[www.company2.com](http://www.company2.com/) → Company 2 AEM site
+
+Both websites can use the same Dispatcher, and the vhost decides which one should serve the request.
