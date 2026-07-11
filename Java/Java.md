@@ -74,6 +74,15 @@ abstract class GFG {
     abstract void div();
 }
 ```
+
+Abstract vs Interface:
+- Abstract class can have both abstract and normal methods, while interface mainly contains abstract methods.
+- A class can extend only one abstract class, but can implement multiple interfaces.
+- Abstract class can have constructors and variables, whereas interface contains only constants and no constructors.
+
+An abstract class is a class that cannot be instantiated and is used as a base for other classes.
+
+An interface is a blueprint that defines a set of methods a class must implement. It focuses on behavior rather than implementation.
 ##### Encapsulation
 the wrapping up of data under a single unit. It is the mechanism that binds together the code and the data it manipulates. It is a protective shield that prevents the data from being accessed by the code outside this shield. Use setter getters
 ```java
@@ -103,7 +112,7 @@ public class Geeks {
 ```
 
 #### Inheritance
-It is the mechanism in Java by which one class is allowed to inherit the features (fields and methods) of another class. We are achieving inheritance by using ****extends**** keyword.
+It is the mechanism in Java by which one class is allowed to inherit the features (fields and methods) of another class. We are achieving inheritance by using *extends* keyword.
 * base class or parent class or super class
 * derived class or child class or sub class
 ![[Java_6.jpg]]
@@ -178,6 +187,7 @@ public class Main {
 
 ```
 
+https://www.geeksforgeeks.org/java/inheritance-in-java/
 
 `super` keyword in Java _is a reference variable that is used to refer immediate parent class_ when we're working with objects
 * super.x
@@ -240,6 +250,8 @@ public class App {
 }
 ```
 
+
+References - Java gives object access without giving memory access
 
 #### Collection Framework
 Collection - Any group of individual object in a single unit
@@ -442,3 +454,36 @@ public void performTask(){
 
 }
 ```
+
+##### Memory in Java
+
+1. Stack
+   * Store temp variable, primitive data types and seperate memory block for methods
+   * Stores reference of heap objects
+   * Strong reference, weak reference, soft reference
+   * Variables within scope is only visible as soon as variable goes out of scope, it gets deleted from the stack (LIFO)
+   * Stack full => throws Stackoverflow error 
+
+Any object which has an active strong reference are not eligible for garbage collection.
+Weak Reference gets deleted when GC runs
+Soft Reference get deleted only if JVM is in need of memory
+
+2. Heap
+   * Store objects, no order of allocation
+   * GC is used to delete unreferenced objects from the heap
+   * Types of GC => Single GC, Parallel GC, CMS (Concurrent Mark Sweep), G1
+   * Heap also contains String pool
+   * Heap full => throws OutOfMemoryError
+
+   Heap memory divided into:
+   1. Young generation (minor GC happens here):
+     * Eden - Stores newly created objects.
+     * Survivor - Holds objects that survive garbage collection from Eden space
+   2. Old/Tenured Generation (major GC happens here) - Stores long-lived objects
+   3. Metaspace (Non Heap memory) - Stores class metadata (static, static final variables)
+
+**Eden space** is where **most new objects are initially allocated**. When an object is no longer needed, it becomes eligible for garbage collection. If the object survives the garbage collection process, it is moved to the **survivor space**. If an object remains in the survivor space for a certain number of garbage collection cycles, it is moved to the tenured space/old gen.
+
+When **Eden space** is filled with objects, a **Minor Garbage Collection (GC)** process is triggered. During this process, all the surviving objects in the Eden space are moved to one of the survivor spaces.
+
+ Garbage Collection happens less frequently in the old generation than the young generation, and the garbage collection process is typically more time-consuming. This is because the old generation contains a larger number of objects that have a longer lifespan, and it can take longer to determine which objects are no longer needed and can be safely removed.
