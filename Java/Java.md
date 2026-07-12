@@ -471,7 +471,7 @@ Soft Reference get deleted only if JVM is in need of memory
 2. Heap
    * Store objects, no order of allocation
    * GC is used to delete unreferenced objects from the heap
-   * Types of GC => Single GC, Parallel GC, CMS (Concurrent Mark Sweep), G1
+   * Types of GC => Serial GC, Parallel GC, CMS (Concurrent Mark Sweep), G1
    * Heap also contains String pool
    * Heap full => throws OutOfMemoryError
 
@@ -487,3 +487,40 @@ Soft Reference get deleted only if JVM is in need of memory
 When **Eden space** is filled with objects, a **Minor Garbage Collection (GC)** process is triggered. During this process, all the surviving objects in the Eden space are moved to one of the survivor spaces.
 
  Garbage Collection happens less frequently in the old generation than the young generation, and the garbage collection process is typically more time-consuming. This is because the old generation contains a larger number of objects that have a longer lifespan, and it can take longer to determine which objects are no longer needed and can be safely removed.
+
+Types of GC:
+* Serial
+uses a single thread for all garbage collection tasks
+pauses all application threads during GC
+for small applications or systems with limited memory
+```sh
+java -XX:+UseSerialGC -jar ApplicationJar.java
+```
+
+* Parallel (default in java 8)
+uses multiple threads to perform garbage collection
+pauses the application during GC but provides better performance than Serial GC
+```sh
+java -XX:+UseParallelGC -jar ApplicationJar.java
+```
+
+* Concurrent Mark-Sweep Collector (CMS)
+minimize pause times by performing most GC work concurrently with application threads
+for low-latency applications like web servers but is deprecated in newer Java versions
+```sh
+java -XX:+UseParNewGC -jar ApplicationJar.java
+```
+
+* Garbage-first **(G1)**
+G1 GC divides the heap into multiple regions and collects regions with the most garbage first
+It provides predictable pause times, supports large heaps
+```sh
+java -XX:+UseG1GC -jar ApplicationJar.java
+```
+
+* Z
+handles very large heaps with pause times typically in milliseconds
+for performance-critical applications
+```sh
+java -XX:+UseZGC -jar ApplicationJar.java
+```
