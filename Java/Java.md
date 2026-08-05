@@ -250,6 +250,10 @@ public class App {
 }
 ```
 
+* throw keyword in Java is used to explicitly throw an exception from a method or any block of code. We can throw either checked or unchecked exception.
+
+* throws keyword is used in the signature of a method to indicate that this method might throw one of the listed type exceptions. The caller to these methods has to handle the exception using a try-catch block.
+
 
 References - Java gives object access without giving memory access
 
@@ -524,3 +528,4 @@ for performance-critical applications
 ```sh
 java -XX:+UseZGC -jar ApplicationJar.java
 ```
+
