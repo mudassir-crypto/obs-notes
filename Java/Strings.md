@@ -80,3 +80,115 @@ Both use a **resizable character array** internally. When capacity is exceeded, 
 "".isBlank();      // true
 "   ".isBlank();   // true
 ```
+
+### Problem Solving
+##### 1. Reverse String
+```java
+String str = "Hello";
+String reverse = new StringBuilder(str).reverse().toString();
+System.out.println(reverse);
+```
+
+##### 2. Palindrome
+```java
+String str = "madam";
+
+// one method => O(n)
+String reverse = new StringBuilder(str).reverse().toString();
+if (str.equals(reverse)) {
+    System.out.println("Palindrome");
+} else {
+    System.out.println("Not Palindrome");
+}
+
+// 2nd method => O(log n)
+boolean palindrome = true;
+for (int i = 0; i < str.length() / 2; i++) {
+    if(str.charAt(i) != str.charAt(str.length()-1-i)){
+        palindrome = false;
+        break; 
+    }
+}
+System.out.println(palindrome);
+```
+
+##### 3. Count vowels and Consonants
+```java
+String str = "Hello";
+
+int vowel = 0;
+int consonants = 0;
+
+for(Character ch: str.toCharArray()){
+    if(Character.isLetter(ch)){
+        if("aeiou".indexOf(ch) > -1){
+          vowel++;
+        } else {
+          consonants++;
+        }
+    }
+}
+System.out.println("Vowels: " + vowel +"\nConsonants: " + consonants);
+```
+
+##### 4. Find Duplicate Characters
+```java
+ String str = "programming";
+
+HashMap<Character, Integer> map = new HashMap<>();
+for (char ch : str.toCharArray()) {
+    map.put(ch, map.getOrDefault(ch, 0) + 1);
+}
+
+for (char ch : map.keySet()) {
+    if (map.get(ch) > 1) {
+        System.out.println(ch + ": " + map.get(ch));
+    }
+}
+```
+
+##### 5. Anagram
+```java
+String str1 = "listen";
+String str2 = "silent";
+
+char[] a = str1.toCharArray();
+char[] b = str2.toCharArray();
+
+Arrays.sort(a);
+Arrays.sort(b);
+
+System.out.println(Arrays.equals(a, b));
+```
+
+##### 6. Remove Duplicate Characters
+```java
+String str = "programming";
+
+LinkedHashSet<Character> set = new LinkedHashSet<>();
+for(char ch: str.toCharArray()){
+	set.add(ch);
+}
+StringBuilder sb = new StringBuilder();
+for(char ch: set){
+    sb.append(ch);
+}
+System.out.println(sb);
+```
+
+##### 7. First Non-Repeating Character
+```java
+String str = "swiss";
+
+HashMap<Character, Integer> map = new HashMap<>();
+for (char ch : str.toCharArray()) {
+    map.put(ch, map.getOrDefault(ch, 0) + 1);
+}
+
+for (char ch : map.keySet()) {
+    if (map.get(ch) == 1) {
+        System.out.println(ch);
+        break;
+    }
+}
+```
