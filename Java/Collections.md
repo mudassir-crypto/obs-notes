@@ -96,3 +96,159 @@ Elements in linked list are not stored in sequence, they are scattered and conne
 ![[64.png]]
 
 ![[65.png]]
+
+
+![[66.png]]
+![[68.png]]
+![[67.png]]
+
+
+![[69.png]]
+
+![[70.png]]
+
+```java
+ for (Map.Entry<String, Integer> entry : map.entrySet()) {
+    String key = entry.getKey();
+    Integer value = entry.getValue();
+    System.out.println(key + " => " + value);
+}
+
+map.entrySet().forEach(entry -> { 
+  System.out.println(entry.getKey() + " => " + entry.getValue()); 
+});
+```
+
+![[71.png]]
+
+![[72.png]]
+
+```java
+// Movie class implements Comparable interface to define default sorting
+class Movie implements Comparable<Movie> {
+    private String name; 
+    private double rating;
+    private int year; 
+
+    public Movie(String name, double rating, int year) {
+        this.name = name;
+        this.rating = rating;
+        this.year = year;
+    }
+
+    // Implementation of the compareTo method for default sorting by year
+    public int compareTo(Movie m) {
+        // Sort movies in ascending order of year
+        return this.year - m.year; 
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public double getRating() {
+        return rating;
+    }
+
+    public int getYear() {
+        return year;
+    }
+}
+
+public class Geeks {
+    public static void main(String[] args) {
+        // Create a list of movies
+        ArrayList<Movie> l = new ArrayList<>();
+        l.add(new Movie("Star Wars", 8.7, 1977));
+        l.add(new Movie("Empire Strikes Back", 8.8, 1980));
+        l.add(new Movie("Return of the Jedi", 8.4, 1983));
+
+        // Sort movies using Comparable's compareTo method by year
+        Collections.sort(l);
+
+        // Display the sorted list of movies
+        System.out.println("Movies after sorting by year:");
+        for (Movie m : l) {
+            System.out.println(m.getName() + " " + m.getRating() + " " + m.getYear());
+        }
+    }
+}
+```
+
+```java
+
+class Movie {
+    private String name; 
+    private double rating; 
+    private int year;    
+
+    public Movie(String name, double rating, int year) {
+        this.name = name;
+        this.rating = rating;
+        this.year = year;
+    }
+
+    public String getN() { 
+      return name; 
+    } 
+    public double getR() { 
+      return rating; 
+    } 
+    public int getY() { 
+      return year; 
+    }    
+}
+
+// Comparator to sort movies by rating
+class Rating implements Comparator<Movie> {
+    public int compare(Movie m1, Movie m2) {
+      
+        // Sort by rating in descending order
+        return Double.compare(m2.getR(), m1.getR());
+    }
+}
+
+// Comparator to sort movies by name
+class NameCompare implements Comparator<Movie> {
+    public int compare(Movie m1, Movie m2) {
+      
+        // Sort by name in alphabetical order
+        return m1.getN().compareTo(m2.getN()); 
+    }
+}
+
+// Main class 
+public class Geeks {
+    public static void main(String[] args) {
+      
+        // Create a list of movies 
+        ArrayList<Movie> m = new ArrayList<>();
+        m.add(new Movie("Force Awakens", 8.3, 2015));
+        m.add(new Movie("Star Wars", 8.7, 1977));
+        m.add(new Movie("Empire Strikes Back", 8.8, 1980));
+
+        // Sort movies by rating and display all
+        Collections.sort(m, new Rating());
+        System.out.println("Movies sorted by rating:");
+        for (Movie m1 : m) {
+            System.out.println(m1.getR() + " " + m1.getN() + " " + m1.getY());
+        }
+
+        // Sort movies by name and display all
+        Collections.sort(m, new NameCompare());
+        System.out.println("\nMovies sorted by name:");
+        for (Movie m1 : m) {
+            System.out.println(m1.getN() + " " + m1.getR() + " " + m1.getY());
+        }
+        
+        Collections.sort(m, (m1, m2) -> {
+            return Integer.compare(m1.getY(), m2.getY());
+        });
+        
+        System.out.println("\nMovies sorted by year:");
+        for (Movie m1 : m) {
+            System.out.println(m1.getN() + " " + m1.getR() + " " + m1.getY());
+        }      
+    }
+}
+```
